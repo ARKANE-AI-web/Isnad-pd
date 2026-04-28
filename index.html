@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0a0e1a" />
+<title>إسناد ذكي · عرض تقديمي</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-base: #050810;
+  --bg-deep: #0a0e1c;
+  --bg-card: #131a2f;
+  --bg-card-hover: #1a2240;
+  --gold-100: #f9eeae;
+  --gold-200: #f0db6e;
+  --gold-300: #e6c544;
+  --gold-400: #d4af37;
+  --gold-500: #b8932b;
+  --gold-600: #8b6f1f;
+  --emerald-300: #6ee7b7;
+  --emerald-400: #34d399;
+  --emerald-500: #10b981;
+  --amber-300: #fcd34d;
+  --amber-400: #fbbf24;
+  --red-400: #f87171;
+  --blue-300: #93c5fd;
+  --blue-400: #60a5fa;
+  --purple-300: #d8b4fe;
+  --purple-400: #c084fc;
+  --ink-50: #f5f3ec;
+  --ink-200: #d6d2c4;
+  --ink-400: #8a8674;
+  --ink-500: #5c5849;
+  --line-soft: rgba(212, 175, 55, 0.08);
+  --line-medium: rgba(212, 175, 55, 0.18);
+  --line-strong: rgba(212, 175, 55, 0.4);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg-base);
+  color: var(--ink-50);
+  font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at top, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+    linear-gradient(180deg, #050810 0%, #030610 100%);
+  min-height: 100vh;
+}
+
+/* Decorative geometric pattern */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(212,175,55,0.012) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(-45deg, rgba(212,175,55,0.012) 0 1px, transparent 1px 24px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold-400) 30%, var(--gold-200) 50%, var(--gold-400) 70%, transparent 100%);
+  z-index: 100;
+  opacity: 0.6;
+}
+
+/* ========================================================================
+   NAVIGATION DOTS
+   ======================================================================== */
+.nav-dots {
+  position: fixed;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.nav-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.2);
+  border: 1px solid var(--line-medium);
+  cursor: pointer;
+  transition: all 0.3s var(--ease-out);
+  position: relative;
+}
+.nav-dot::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--gold-200);
+  background: rgba(13, 26, 47, 0.95);
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--line-medium);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.nav-dot:hover { background: var(--gold-400); transform: scale(1.3); }
+.nav-dot:hover::after { opacity: 1; }
+.nav-dot.active {
+  background: var(--gold-400);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+  transform: scale(1.4);
+}
+@media (max-width: 768px) { .nav-dots { display: none; } }
+
+/* ========================================================================
+   SLIDE COMMON
+   ======================================================================== */
+.slide {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+  padding: 80px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+.slide-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.slide-number {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--ink-500);
+  letter-spacing: 0.1em;
+}
+
+.slide-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--line-medium);
+  background: rgba(212, 175, 55, 0.04);
+  border-radius: 99px;
+  font-size: 11px;
+  color: var(--gold-200);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 20px;
+}
+.slide-eyebrow svg { width: 12px; height: 12px; }
+
+.slide-title {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.slide-title .gold-grad {
+  background: linear-gradient(135deg, var(--gold-100) 0%, var(--gold-300) 50%, var(--gold-500) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.slide-subtitle {
+  font-size: clamp(15px, 2vw, 18px);
+  color: var(--ink-200);
+  line-height: 1.7;
+  margin-bottom: 40px;
+  max-width: 720px;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.ornament-line {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(to var(--dir, right), transparent, var(--gold-400));
+}
+.ornament-line.l { --dir: left; }
+.ornament-diamond {
+  width: 8px;
+  height: 8px;
+  background: var(--gold-400);
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+}
+
+/* ========================================================================
+   SLIDE 1 — COVER
+   ======================================================================== */
+.cover {
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at bottom, rgba(15, 39, 80, 0.3) 0%, transparent 50%);
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 800px;
+  background:
+    radial-gradient(circle, transparent 30%, rgba(212, 175, 55, 0.04) 31%, transparent 32%),
+    radial-gradient(circle, transparent 45%, rgba(212, 175, 55, 0.03) 46%, transparent 47%),
+    radial-gradient(circle, transparent 60%, rgba(212, 175, 55, 0.02) 61%, transparent 62%);
+  pointer-events: none;
+  animation: rotate-slow 60s linear infinite;
+}
+@keyframes rotate-slow { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+.cover-emblem {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 32px;
+  border-radius: 28px;
+  background: radial-gradient(circle at 30% 30%, var(--gold-200) 0%, var(--gold-400) 35%, var(--gold-600) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 2px 4px rgba(255,255,255,0.4),
+    inset 0 -4px 8px rgba(0,0,0,0.3),
+    0 12px 40px rgba(212, 175, 55, 0.3),
+    0 0 80px rgba(212, 175, 55, 0.15);
+  position: relative;
+  animation: emblem-glow 4s ease-in-out infinite;
+}
+@keyframes emblem-glow {
+  0%, 100% { box-shadow: inset 0 2px 4px rgba(255,255,255,0.4), inset 0 -4px 8px rgba(0,0,0,0.3), 0 12px 40px rgba(212, 175, 55, 0.3), 0 0 80px rgba(212, 175, 55, 0.15); }
+  50% { box-shadow: inset 0 2px 4px rgba(255,255,255,0.4), inset 0 -4px 8px rgba(0,0,0,0.3), 0 12px 40px rgba(212, 175, 55, 0.4), 0 0 120px rgba(212, 175, 55, 0.25); }
+}
+.cover-emblem::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 32px;
+  background: conic-gradient(from 0deg, var(--gold-400), var(--gold-200), var(--gold-400), var(--gold-600), var(--gold-400));
+  z-index: -1;
+  opacity: 0.4;
+  filter: blur(16px);
+  animation: rotate-slow 20s linear infinite reverse;
+}
+.cover-emblem svg { width: 64px; height: 64px; color: #1a1408; stroke-width: 2.5; }
+
+.cover-name {
+  font-size: clamp(48px, 8vw, 84px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, var(--gold-100) 0%, var(--gold-300) 50%, var(--gold-500) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 80px rgba(212, 175, 55, 0.2);
+}
+.cover-tagline {
+  font-size: clamp(16px, 2.4vw, 22px);
+  color: var(--ink-50);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.cover-arabic-tagline {
+  font-family: 'Amiri', serif;
+  font-size: clamp(20px, 3vw, 28px);
+  color: var(--gold-200);
+  font-weight: 700;
+  margin-bottom: 32px;
+  letter-spacing: 0.02em;
+}
+
+.cover-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  border: 1px solid var(--line-medium);
+  border-radius: 99px;
+  background: rgba(13, 26, 47, 0.6);
+  backdrop-filter: blur(10px);
+  font-size: 13px;
+  color: var(--ink-200);
+}
+.cover-meta-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--emerald-400);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
+}
+.cover-meta-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--line-medium);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--ink-400);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+.scroll-hint svg { width: 16px; height: 16px; color: var(--gold-300); }
+
+/* ========================================================================
+   SLIDE 2 — PROBLEM
+   ======================================================================== */
+.problem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+@media (max-width: 880px) { .problem-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+.problem-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.stat-block {
+  padding: 24px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-deep) 100%);
+  border: 1px solid var(--line-soft);
+  position: relative;
+  overflow: hidden;
+}
+.stat-block::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 80px; height: 80px;
+  background: radial-gradient(circle, var(--accent), transparent 70%);
+  pointer-events: none;
+}
+.stat-block.red { --accent: rgba(248, 113, 113, 0.15); }
+.stat-block.amber { --accent: rgba(251, 191, 36, 0.15); }
+.stat-block-value {
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, monospace;
+  margin-bottom: 4px;
+}
+.stat-block.red .stat-block-value { color: var(--red-400); }
+.stat-block.amber .stat-block-value { color: var(--amber-300); }
+.stat-block-label {
+  font-size: 12px;
+  color: var(--ink-400);
+  line-height: 1.5;
+}
+
+.problem-points {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.problem-point {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(13, 26, 47, 0.4);
+  border: 1px solid var(--line-soft);
+  border-right: 3px solid var(--red-400);
+}
+.problem-point-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.problem-point-icon svg { width: 18px; height: 18px; color: var(--red-400); }
+.problem-point-title { font-size: 14px; font-weight: 700; color: var(--ink-50); margin-bottom: 4px; }
+.problem-point-desc { font-size: 12px; color: var(--ink-400); line-height: 1.6; }
+
+/* ========================================================================
+   SLIDE 3 — SOLUTION
+   ======================================================================== */
+.solution-card {
+  padding: 40px;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at top right, rgba(212, 175, 55, 0.08), transparent 60%),
+    linear-gradient(180deg, var(--bg-card-hover) 0%, var(--bg-card) 100%);
+  border: 1px solid var(--line-strong);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 60px rgba(212, 175, 55, 0.08);
+}
+.solution-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-400), var(--gold-200), var(--gold-400), transparent);
+}
+
+.solution-statement {
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink-50);
+  margin-bottom: 32px;
+}
+.solution-statement strong {
+  background: linear-gradient(135deg, var(--gold-100), var(--gold-300));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+}
+
+.solution-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+@media (max-width: 720px) { .solution-pillars { grid-template-columns: 1fr; } }
+
+.pillar {
+  padding: 20px;
+  border-radius: 14px;
+  background: rgba(6, 9, 18, 0.5);
+  border: 1px solid var(--line-soft);
+  text-align: right;
+}
+.pillar-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
+  border: 1px solid var(--line-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.pillar-icon svg { width: 20px; height: 20px; color: var(--gold-300); }
+.pillar-title { font-size: 14px; font-weight: 800; color: var(--ink-50); margin-bottom: 4px; }
+.pillar-desc { font-size: 12px; color: var(--ink-400); line-height: 1.6; }
+
+/* ========================================================================
+   SLIDE 4 — FEATURES (CORE)
+   ======================================================================== */
+.features-mega {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 980px) { .features-mega { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .features-mega { grid-template-columns: 1fr; } }
+
+.feat-card {
+  padding: 24px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-deep) 100%);
+  border: 1px solid var(--line-soft);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s var(--ease-out);
+}
+.feat-card::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent, var(--gold-400)), transparent);
+  opacity: 0.6;
+}
+.feat-card:hover {
+  border-color: var(--line-medium);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+.feat-card.gold { --accent: var(--gold-400); }
+.feat-card.emerald { --accent: var(--emerald-400); }
+.feat-card.blue { --accent: var(--blue-400); }
+.feat-card.purple { --accent: var(--purple-400); }
+.feat-card.amber { --accent: var(--amber-400); }
+.feat-card.rose { --accent: #fb7185; }
+
+.feat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--icon-bg, rgba(212, 175, 55, 0.15)), rgba(0,0,0,0.2));
+  border: 1px solid var(--icon-border, var(--line-medium));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.feat-card.gold .feat-icon { --icon-bg: rgba(212, 175, 55, 0.15); --icon-border: var(--line-medium); }
+.feat-card.gold .feat-icon svg { color: var(--gold-300); }
+.feat-card.emerald .feat-icon { --icon-bg: rgba(16, 185, 129, 0.15); --icon-border: rgba(16, 185, 129, 0.3); }
+.feat-card.emerald .feat-icon svg { color: var(--emerald-400); }
+.feat-card.blue .feat-icon { --icon-bg: rgba(96, 165, 250, 0.15); --icon-border: rgba(96, 165, 250, 0.3); }
+.feat-card.blue .feat-icon svg { color: var(--blue-400); }
+.feat-card.purple .feat-icon { --icon-bg: rgba(192, 132, 252, 0.15); --icon-border: rgba(192, 132, 252, 0.3); }
+.feat-card.purple .feat-icon svg { color: var(--purple-400); }
+.feat-card.amber .feat-icon { --icon-bg: rgba(251, 191, 36, 0.15); --icon-border: rgba(251, 191, 36, 0.3); }
+.feat-card.amber .feat-icon svg { color: var(--amber-400); }
+.feat-card.rose .feat-icon { --icon-bg: rgba(251, 113, 133, 0.15); --icon-border: rgba(251, 113, 133, 0.3); }
+.feat-card.rose .feat-icon svg { color: #fb7185; }
+
+.feat-icon svg { width: 22px; height: 22px; }
+
+.feat-tag {
+  display: inline-block;
+  font-size: 9px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--gold-200);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+  border: 1px solid var(--line-medium);
+}
+.feat-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink-50);
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.feat-desc {
+  font-size: 13px;
+  color: var(--ink-400);
+  line-height: 1.7;
+}
+
+/* ========================================================================
+   SLIDE 5 — KILLER FEATURE
+   ======================================================================== */
+.killer-card {
+  padding: 48px;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at top right, rgba(212, 175, 55, 0.12), transparent 60%),
+    radial-gradient(ellipse at bottom left, rgba(16, 185, 129, 0.08), transparent 60%),
+    linear-gradient(180deg, var(--bg-card-hover) 0%, var(--bg-card) 100%);
+  border: 1px solid var(--line-strong);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+}
+.killer-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold-200), var(--gold-400), var(--gold-200), transparent);
+}
+@media (max-width: 720px) { .killer-card { padding: 28px; } }
+
+.killer-quote {
+  font-size: clamp(18px, 2.5vw, 24px);
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--ink-200);
+  margin-bottom: 32px;
+  position: relative;
+  padding-right: 24px;
+  border-right: 3px solid var(--gold-400);
+}
+.killer-quote strong {
+  background: linear-gradient(135deg, var(--gold-100), var(--gold-300));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  font-family: ui-monospace, monospace;
+  font-size: 1.1em;
+}
+
+.killer-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+@media (max-width: 880px) { .killer-stats { grid-template-columns: repeat(2, 1fr); } }
+
+.killer-stat {
+  padding: 20px;
+  border-radius: 14px;
+  background: rgba(6, 9, 18, 0.5);
+  border: 1px solid var(--line-soft);
+  position: relative;
+  overflow: hidden;
+}
+.killer-stat::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 60px; height: 60px;
+  background: radial-gradient(circle, var(--accent), transparent 70%);
+}
+.killer-stat.jobs { --accent: rgba(16, 185, 129, 0.18); }
+.killer-stat.gdp { --accent: rgba(212, 175, 55, 0.2); }
+.killer-stat.tax { --accent: rgba(96, 165, 250, 0.18); }
+.killer-stat.multi { --accent: rgba(192, 132, 252, 0.18); }
+
+.killer-stat-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.killer-stat-icon svg { width: 16px; height: 16px; }
+.killer-stat.jobs .killer-stat-icon svg { color: var(--emerald-400); }
+.killer-stat.gdp .killer-stat-icon svg { color: var(--gold-300); }
+.killer-stat.tax .killer-stat-icon svg { color: var(--blue-400); }
+.killer-stat.multi .killer-stat-icon svg { color: var(--purple-400); }
+
+.killer-stat-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-400);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.killer-stat-value {
+  font-size: 26px;
+  font-weight: 900;
+  font-family: ui-monospace, monospace;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.killer-stat.jobs .killer-stat-value { color: var(--emerald-300); }
+.killer-stat.gdp .killer-stat-value { color: var(--gold-200); }
+.killer-stat.tax .killer-stat-value { color: var(--blue-300); }
+.killer-stat.multi .killer-stat-value { color: var(--purple-300); }
+.killer-stat-hint { font-size: 10px; color: var(--ink-500); }
+
+/* ========================================================================
+   SLIDE 6 — INTEGRATIONS
+   ======================================================================== */
+.integration-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 24px;
+  align-items: center;
+  margin-top: 32px;
+}
+@media (max-width: 880px) {
+  .integration-flow { grid-template-columns: 1fr; }
+}
+
+.integration-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.integration-platform {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-deep) 100%);
+  border: 1px solid var(--line-soft);
+  position: relative;
+}
+.integration-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
+  border: 1px solid var(--line-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: var(--gold-200);
+  font-family: 'Amiri', serif;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.integration-info { flex: 1; min-width: 0; }
+.integration-name { font-size: 14px; font-weight: 800; color: var(--ink-50); margin-bottom: 2px; }
+.integration-tag { font-size: 11px; color: var(--ink-400); }
+
+.flow-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+@media (max-width: 880px) { .flow-center { flex-direction: row; justify-content: center; } }
+
+.flow-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid var(--line-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.flow-arrow::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.1);
+  z-index: -1;
+  animation: pulse-ring 2s ease-out infinite;
+}
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.flow-arrow svg { width: 20px; height: 20px; color: var(--gold-300); }
+
+.flow-label {
+  font-size: 11px;
+  color: var(--ink-400);
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.flow-platform {
+  padding: 24px;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at top, rgba(212, 175, 55, 0.1), transparent 60%),
+    linear-gradient(180deg, var(--bg-card-hover) 0%, var(--bg-card) 100%);
+  border: 1px solid var(--line-strong);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.flow-platform-name {
+  font-size: 24px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold-100), var(--gold-300));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 6px;
+}
+.flow-platform-desc { font-size: 12px; color: var(--ink-400); }
+
+/* ========================================================================
+   SLIDE 7 — VALUE / IMPACT
+   ======================================================================== */
+.value-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 720px) { .value-grid { grid-template-columns: 1fr; } }
+
+.value-block {
+  padding: 24px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-deep) 100%);
+  border: 1px solid var(--line-soft);
+  display: flex;
+  gap: 16px;
+}
+.value-block-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--icon-bg, rgba(212, 175, 55, 0.15)), rgba(0,0,0,0.2));
+  border: 1px solid var(--icon-border, var(--line-medium));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.value-block.gold { --icon-bg: rgba(212, 175, 55, 0.15); --icon-border: var(--line-medium); }
+.value-block.emerald { --icon-bg: rgba(16, 185, 129, 0.15); --icon-border: rgba(16, 185, 129, 0.3); }
+.value-block.blue { --icon-bg: rgba(96, 165, 250, 0.15); --icon-border: rgba(96, 165, 250, 0.3); }
+.value-block.purple { --icon-bg: rgba(192, 132, 252, 0.15); --icon-border: rgba(192, 132, 252, 0.3); }
+.value-block-icon svg { width: 22px; height: 22px; }
+.value-block.gold .value-block-icon svg { color: var(--gold-300); }
+.value-block.emerald .value-block-icon svg { color: var(--emerald-400); }
+.value-block.blue .value-block-icon svg { color: var(--blue-400); }
+.value-block.purple .value-block-icon svg { color: var(--purple-400); }
+
+.value-block-title { font-size: 16px; font-weight: 800; color: var(--ink-50); margin-bottom: 6px; }
+.value-block-desc { font-size: 13px; color: var(--ink-400); line-height: 1.7; }
+
+/* ========================================================================
+   SLIDE 8 — VISION 2030 ALIGNMENT
+   ======================================================================== */
+.vision-card {
+  padding: 40px;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at top, rgba(16, 185, 129, 0.06), transparent 50%),
+    linear-gradient(180deg, var(--bg-card) 0%, var(--bg-deep) 100%);
+  border: 1px solid var(--line-medium);
+  position: relative;
+  overflow: hidden;
+}
+.vision-card::before {
+  content: '2030';
+  position: absolute;
+  top: -20px;
+  left: -10px;
+  font-size: 220px;
+  font-weight: 900;
+  font-family: ui-monospace, monospace;
+  color: rgba(212, 175, 55, 0.04);
+  pointer-events: none;
+  line-height: 1;
+}
+@media (max-width: 720px) { .vision-card { padding: 28px; } .vision-card::before { font-size: 140px; } }
+
+.vision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 720px) { .vision-grid { grid-template-columns: 1fr; } }
+
+.vision-item {
+  padding: 20px;
+  border-radius: 12px;
+  background: rgba(6, 9, 18, 0.6);
+  border: 1px solid var(--line-soft);
+  text-align: center;
+}
+.vision-item-num {
+  font-size: 32px;
+  font-weight: 900;
+  font-family: ui-monospace, monospace;
+  background: linear-gradient(135deg, var(--gold-100), var(--gold-300));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.vision-item-label { font-size: 12px; color: var(--ink-200); font-weight: 600; line-height: 1.5; }
+.vision-item-source { font-size: 10px; color: var(--ink-500); margin-top: 4px; }
+
+/* ========================================================================
+   SLIDE 9 — DEMO MOCKUP
+   ======================================================================== */
+.demo-window {
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-deep);
+  border: 1px solid var(--line-medium);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 60px rgba(212, 175, 55, 0.08);
+  position: relative;
+}
+.demo-titlebar {
+  padding: 12px 16px;
+  background: linear-gradient(180deg, rgba(15, 20, 38, 0.85), rgba(10, 14, 28, 0.6));
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.demo-dots {
+  display: flex;
+  gap: 6px;
+}
+.demo-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.demo-dot.r { background: #ef4444; }
+.demo-dot.y { background: #f59e0b; }
+.demo-dot.g { background: #10b981; }
+.demo-url {
+  flex: 1;
+  text-align: center;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--ink-400);
+  background: rgba(6, 9, 18, 0.5);
+  padding: 4px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--line-soft);
+  max-width: 320px;
+  margin: 0 auto;
+}
+.demo-content { padding: 24px; }
+
+.demo-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+@media (max-width: 720px) { .demo-kpis { grid-template-columns: repeat(2, 1fr); } }
+
+.demo-kpi {
+  padding: 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--bg-card), var(--bg-deep));
+  border: 1px solid var(--line-soft);
+}
+.demo-kpi-label { font-size: 9px; color: var(--ink-400); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+.demo-kpi-val {
+  font-size: 18px;
+  font-weight: 800;
+  font-family: ui-monospace, monospace;
+}
+.demo-kpi.gold .demo-kpi-val { color: var(--gold-200); }
+.demo-kpi.green .demo-kpi-val { color: var(--emerald-300); }
+.demo-kpi.amber .demo-kpi-val { color: var(--amber-300); }
+.demo-kpi.percent .demo-kpi-val {
+  background: linear-gradient(135deg, var(--gold-100), var(--gold-300));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.demo-chart {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 720px) { .demo-chart { grid-template-columns: 1fr; } }
+
+.demo-chart-pane {
+  padding: 16px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--bg-card), var(--bg-deep));
+  border: 1px solid var(--line-soft);
+}
+.demo-chart-title { font-size: 11px; color: var(--gold-200); margin-bottom: 12px; font-weight: 700; }
+
+/* SVG Donut */
+.donut-wrap { display: flex; justify-content: center; align-items: center; gap: 16px; }
+.donut { width: 100px; height: 100px; flex-shrink: 0; }
+.donut-bg { fill: none; stroke: rgba(255,255,255,0.05); stroke-width: 12; }
+.donut-fill { fill: none; stroke-width: 12; stroke-linecap: round; transition: stroke-dasharray 1s var(--ease-out); }
+.donut-legend { display: flex; flex-direction: column; gap: 6px; font-size: 11px; }
+.donut-legend-item { display: flex; align-items: center; gap: 6px; }
+.donut-legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+.opps-mock { display: flex; flex-direction: column; gap: 6px; }
+.opp-mock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(6, 9, 18, 0.4);
+  border: 1px solid var(--line-soft);
+  font-size: 11px;
+}
+.opp-mock-rank {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-family: ui-monospace, monospace; font-size: 10px;
+  background: rgba(212, 175, 55, 0.15);
+  color: var(--gold-200);
+  border: 1px solid var(--line-medium);
+  flex-shrink: 0;
+}
+.opp-mock-name { flex: 1; color: var(--ink-50); font-weight: 600; }
+.opp-mock-val { color: var(--gold-300); font-family: ui-monospace, monospace; font-weight: 700; }
+
+/* ========================================================================
+   SLIDE 10 — CTA / CLOSING
+   ======================================================================== */
+.closing {
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center, rgba(212, 175, 55, 0.06) 0%, transparent 60%);
+}
+
+.closing-emblem {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 24px;
+  border-radius: 20px;
+  background: radial-gradient(circle at 30% 30%, var(--gold-200) 0%, var(--gold-400) 35%, var(--gold-600) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 8px 24px rgba(212, 175, 55, 0.2);
+  position: relative;
+}
+.closing-emblem svg { width: 40px; height: 40px; color: #1a1408; stroke-width: 2.5; }
+
+.closing-title {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.closing-quote {
+  font-family: 'Amiri', serif;
+  font-size: clamp(18px, 2.5vw, 24px);
+  color: var(--gold-200);
+  font-weight: 700;
+  margin-bottom: 32px;
+  font-style: italic;
+}
+.closing-arabic-quote::before { content: '«'; margin-left: 6px; color: var(--gold-400); }
+.closing-arabic-quote::after { content: '»'; margin-right: 6px; color: var(--gold-400); }
+
+.closing-cta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 800px;
+  margin: 0 auto 48px;
+}
+@media (max-width: 720px) { .closing-cta-grid { grid-template-columns: 1fr; } }
+
+.closing-cta {
+  padding: 24px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-deep) 100%);
+  border: 1px solid var(--line-soft);
+  text-align: center;
+  transition: all 0.3s var(--ease-out);
+}
+.closing-cta:hover { border-color: var(--line-medium); transform: translateY(-2px); }
+.closing-cta-icon {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 12px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
+  border: 1px solid var(--line-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.closing-cta-icon svg { width: 20px; height: 20px; color: var(--gold-300); }
+.closing-cta-title { font-size: 13px; font-weight: 800; color: var(--ink-50); margin-bottom: 4px; }
+.closing-cta-desc { font-size: 11px; color: var(--ink-400); line-height: 1.6; }
+
+/* ============ SUBTLE ACQUISITION HINT ============ */
+.exit-note {
+  margin-top: 64px;
+  padding: 28px 32px;
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, rgba(212, 175, 55, 0.04) 0%, rgba(13, 26, 47, 0.6) 100%);
+  border: 1px solid var(--line-medium);
+  border-right: 3px solid var(--gold-400);
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: right;
+  position: relative;
+  overflow: hidden;
+}
+.exit-note::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.08), transparent 70%);
+  pointer-events: none;
+}
+
+.exit-note-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gold-300);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+.exit-note-eyebrow svg { width: 12px; height: 12px; }
+.exit-note-text {
+  font-size: 14px;
+  color: var(--ink-200);
+  line-height: 1.85;
+  position: relative;
+  z-index: 1;
+}
+.exit-note-text strong {
+  color: var(--gold-200);
+  font-weight: 700;
+}
+
+.contact-bar {
+  margin-top: 48px;
+  padding: 20px 24px;
+  border-radius: 99px;
+  background: rgba(13, 26, 47, 0.6);
+  border: 1px solid var(--line-medium);
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+@media (max-width: 600px) { .contact-bar { border-radius: 16px; flex-direction: column; gap: 12px; } }
+
+.contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-200);
+}
+.contact-item svg { width: 14px; height: 14px; color: var(--gold-300); }
+.contact-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--line-medium);
+}
+@media (max-width: 600px) { .contact-divider { display: none; } }
+
+.footer-line {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 11px;
+  color: var(--ink-500);
+}
+
+/* ========================================================================
+   ANIMATIONS
+   ======================================================================== */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV DOTS -->
+<nav class="nav-dots">
+  <a class="nav-dot" data-label="الغلاف" href="#cover"></a>
+  <a class="nav-dot" data-label="المشكلة" href="#problem"></a>
+  <a class="nav-dot" data-label="الحل" href="#solution"></a>
+  <a class="nav-dot" data-label="المميزات" href="#features"></a>
+  <a class="nav-dot" data-label="الأثر" href="#impact"></a>
+  <a class="nav-dot" data-label="التكامل" href="#integration"></a>
+  <a class="nav-dot" data-label="القيمة" href="#value"></a>
+  <a class="nav-dot" data-label="رؤية 2030" href="#vision"></a>
+  <a class="nav-dot" data-label="المنصة" href="#demo"></a>
+  <a class="nav-dot" data-label="الخاتمة" href="#closing"></a>
+</nav>
+
+<!-- ============== SLIDE 1: COVER ============== -->
+<section id="cover" class="slide cover">
+  <span class="slide-number">01 / 10</span>
+  <div class="slide-inner">
+    <div class="cover-emblem">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4Z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </svg>
+    </div>
+    <h1 class="cover-name">إسناد ذكي</h1>
+    <div class="cover-arabic-tagline">منصة سيادية لتحليل المحتوى المحلي</div>
+    <div class="cover-tagline">Sovereign Local-Content Intelligence Platform</div>
+    <div class="cover-meta" style="margin-top: 24px;">
+      <span class="cover-meta-dot"></span>
+      <span>منتج جاهز · MVP حي</span>
+      <span class="cover-meta-divider"></span>
+      <span>المملكة العربية السعودية</span>
+      <span class="cover-meta-divider"></span>
+      <span>2026</span>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>اسحب للأسفل</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+</section>
+
+<!-- ============== SLIDE 2: PROBLEM ============== -->
+<section id="problem" class="slide">
+  <span class="slide-number">02 / 10</span>
+  <div class="slide-inner">
+    <div class="ornament">
+      <span class="ornament-line l"></span>
+      <span class="ornament-diamond"></span>
+      <span class="ornament-line"></span>
+    </div>
+    <div class="slide-eyebrow reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span>التحدي · The Problem</span>
+    </div>
+    <h2 class="slide-title reveal">
+      <span class="gold-grad">المشتريات الحكومية</span><br>
+      تفقد فرصها في كل عقد
+    </h2>
+    <p class="slide-subtitle reveal">
+      المملكة تنفق مليارات الريالات سنوياً على مشتريات حكومية، لكن الجهات تفتقر لأدوات ذكية تقيس وتحاكي وتدقق المحتوى المحلي قبل التعاقد. النتيجة: تسرب اقتصادي مستمر، فرص توطين ضائعة، وعقود لا تخدم رؤية 2030 بكامل طاقتها.
+    </p>
+
+    <div class="problem-grid">
+      <div class="problem-stats reveal">
+        <div class="stat-block red">
+          <div class="stat-block-value">+800<span style="font-size:18px;"> مليار</span></div>
+          <div class="stat-block-label">إنفاق المشتريات الحكومية السنوي بالريال</div>
+        </div>
+        <div class="stat-block amber">
+          <div class="stat-block-value">~40%</div>
+          <div class="stat-block-label">نسبة المحتوى المحلي الحالية في عقود حكومية كبرى</div>
+        </div>
+        <div class="stat-block amber">
+          <div class="stat-block-value">75%</div>
+          <div class="stat-block-label">المستهدف وفق رؤية 2030</div>
+        </div>
+        <div class="stat-block red">
+          <div class="stat-block-value">0</div>
+          <div class="stat-block-label">منصات تحليلية متكاملة متاحة للجهات الحكومية</div>
+        </div>
+      </div>
+
+      <div class="problem-points reveal">
+        <div class="problem-point">
+          <div class="problem-point-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          </div>
+          <div>
+            <div class="problem-point-title">صياغة مشتريات بدون رؤية</div>
+            <div class="problem-point-desc">جهات تعتمد على Excel يدوي وتقديرات تخمينية لقياس المحتوى المحلي</div>
+          </div>
+        </div>
+        <div class="problem-point">
+          <div class="problem-point-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div>
+            <div class="problem-point-title">شروط إقصائية في كراسات الشروط</div>
+            <div class="problem-point-desc">مواصفات تحتكر مورداً أجنبياً دون تنبيه أو فحص قانوني آلي</div>
+          </div>
+        </div>
+        <div class="problem-point">
+          <div class="problem-point-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+          </div>
+          <div>
+            <div class="problem-point-title">فجوات استيراد بلا رادار</div>
+            <div class="problem-point-desc">منتجات تُستورد بمليارات سنوياً لا يوجد لها مورد محلي ولا أحد يلاحظ الفرصة</div>
+          </div>
+        </div>
+        <div class="problem-point">
+          <div class="problem-point-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 22 18 22 13"/></svg>
+          </div>
+          <div>
+            <div class="problem-point-title">أثر اقتصادي غير مرئي</div>
+            <div class="problem-point-desc">لا يعرف صانع القرار كم وظيفة يوفرها العقد ولا كم يضخ في الناتج المحلي</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SLIDE 3: SOLUTION ============== -->
+<section id="solution" class="slide">
+  <span class="slide-number">03 / 10</span>
+  <div class="slide-inner">
+    <div class="ornament">
+      <span class="ornament-line l"></span>
+      <span class="ornament-diamond"></span>
+      <span class="ornament-line"></span>
+    </div>
+    <div class="slide-eyebrow reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+      <span>الحل · The Solution</span>
+    </div>
+    <h2 class="slide-title reveal">
+      <span class="gold-grad">إسناد ذكي</span> — العقل التحليلي للمشتريات الحكومية
+    </h2>
+
+    <div class="solution-card reveal">
+      <p class="solution-statement">
+        منصة <strong>واحدة</strong> تحوّل ملف المشتريات إلى <strong>قرار ذكي</strong>:<br>
+        تقيس · تحاكي · تدقّق · تتنبأ · توطّن
+      </p>
+      <div class="solution-pillars">
+        <div class="pillar">
+          <div class="pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 5-5"/></svg>
+          </div>
+          <div class="pillar-title">للجهات الحكومية</div>
+          <div class="pillar-desc">رفع نسب المحتوى المحلي قبل التعاقد، تدقيق RFP، وتقدير الأثر الاقتصادي</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <div class="pillar-title">للمقاولين</div>
+          <div class="pillar-desc">محاكاة سيناريوهات الموردين قبل الشراء لضمان الفوز بهامش التفضيل</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <div class="pillar-title">للهيئة والجهات التنظيمية</div>
+          <div class="pillar-desc">رادار وطني للفجوات الصناعية واقتراح فرص التحفيز الاستثماري</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SLIDE 4: FEATURES ============== -->
+<section id="features" class="slide">
+  <span class="slide-number">04 / 10</span>
+  <div class="slide-inner">
+    <div class="ornament">
+      <span class="ornament-line l"></span>
+      <span class="ornament-diamond"></span>
+      <span class="ornament-line"></span>
+    </div>
+    <div class="slide-eyebrow reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+      <span>المميزات الجوهرية · Features</span>
+    </div>
+    <h2 class="slide-title reveal"><span class="gold-grad">ست أدوات</span> ذكية في منصة واحدة</h2>
+    <p class="slide-subtitle reveal">
+      كل ميزة مبنية لتلبي احتياجاً تنظيمياً أو تشغيلياً حقيقياً في منظومة المشتريات الحكومية السعودية
+    </p>
+
+    <div class="features-mega">
+      <div class="feat-card gold reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+        </div>
+        <span class="feat-tag">CORE</span>
+        <div class="feat-title">محاكي المحتوى المحلي</div>
+        <div class="feat-desc">سيناريو "ماذا لو؟" — جرّب توطين موردين قبل التعاقد وشاهد الأثر الفوري على المؤشرات</div>
+      </div>
+
+      <div class="feat-card emerald reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <span class="feat-tag">STRATEGIC</span>
+        <div class="feat-title">رادار الفرص الاستثمارية</div>
+        <div class="feat-desc">تحليل الفجوات الصناعية واقتراح قطاعات للتحفيز للهيئة والمستثمرين</div>
+      </div>
+
+      <div class="feat-card blue reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+        </div>
+        <span class="feat-tag">SIGNATURE</span>
+        <div class="feat-title">التنبؤ بالأثر الاقتصادي</div>
+        <div class="feat-desc">قياس مساهمة العقد في الوظائف، الناتج المحلي، والعوائد الضريبية بنماذج معايرة</div>
+      </div>
+
+      <div class="feat-card purple reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-3.582 9-8 9-2.5 0-4.755-1.276-6.219-3.286"/></svg>
+        </div>
+        <span class="feat-tag">AI POWERED</span>
+        <div class="feat-title">مدقق الامتثال للائحة</div>
+        <div class="feat-desc">يفحص كراسات الشروط (RFP) ويكتشف الشروط الإقصائية ضد المنتج الوطني تلقائياً</div>
+      </div>
+
+      <div class="feat-card amber reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <span class="feat-tag">ECOSYSTEM</span>
+        <div class="feat-title">خارطة توطين الموردين</div>
+        <div class="feat-desc">قاعدة بيانات بدائل محلية مباشرة وشركاء تجميع لكل بند مستورد رئيسي</div>
+      </div>
+
+      <div class="feat-card rose reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </div>
+        <span class="feat-tag">API</span>
+        <div class="feat-title">التكامل المباشر</div>
+        <div class="feat-desc">ربط مباشر مع منصات اعتماد · واثق · القائمة الإلزامية للهيئة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SLIDE 5: KILLER FEATURE — IMPACT ============== -->
+<section id="impact" class="slide">
+  <span class="slide-number">05 / 10</span>
+  <div class="slide-inner">
+    <div class="ornament">
+      <span class="ornament-line l"></span>
+      <span class="ornament-diamond"></span>
+      <span class="ornament-line"></span>
+    </div>
+    <div class="slide-eyebrow reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <span>ضربة المعلم · The Killer Feature</span>
+    </div>
+    <h2 class="slide-title reveal">
+      من <span class="gold-grad">الأرقام</span> إلى <span class="gold-grad">الأثر</span>
+    </h2>
+    <p class="slide-subtitle reveal">
+      المنصات الأخرى تعرض نسبة فقط. إسناد ذكي يترجم العقد إلى لغة صانع القرار: وظائف، ناتج محلي، ضرائب، ومضاعف اقتصادي.
+    </p>
+
+    <div class="killer-card reveal">
+      <div class="killer-quote">
+        عقد بقيمة <strong>100 مليون ريال</strong> ونسبة محتوى محلي <strong>40%</strong>...<br>
+        لا يصبح مجرد رقم — بل قصة اقتصادية كاملة:
+      </div>
+
+      <div class="killer-stats">
+        <div class="killer-stat jobs">
+          <div class="killer-stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+          </div>
+          <div class="killer-stat-label">وظائف للسعوديين</div>
+          <div class="killer-stat-value">+72</div>
+          <div class="killer-stat-hint">مباشرة وغير مباشرة</div>
+        </div>
+        <div class="killer-stat gdp">
+          <div class="killer-stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+          </div>
+          <div class="killer-stat-label">ناتج محلي</div>
+          <div class="killer-stat-value">+50م</div>
+          <div class="killer-stat-hint">إضافة تراكمية</div>
+        </div>
+        <div class="killer-stat tax">
+          <div class="killer-stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+          </div>
+          <div class="killer-stat-label">عوائد ضريبية</div>
+          <div class="killer-stat-value">7م</div>
+          <div class="killer-stat-hint">VAT + الزكاة</div>
+        </div>
+        <div class="killer-stat multi">
+          <div class="killer-stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="killer-stat-label">المضاعف الاقتصادي</div>
+          <div class="killer-stat-value">×1.34</div>
+          <div class="killer-stat-hint">كل ريال محلي</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SLIDE 6: INTEGRATIONS ============== -->
+<section id="integration" class="slide">
+  <span class="slide-number">06 / 10</span>
+  <div class="slide-inner">
+    <div class="ornament">
+      <span class="ornament-line l"></span>
+      <span class="ornament-diamond"></span>
+      <span class="ornament-line"></span>
+    </div>
+    <div class="slide-eyebrow reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/></svg>
+      <span>التكامل السيادي · Sovereign Integration</span>
+    </div>
+    <h2 class="slide-title reveal">
+      مبنية للاتصال <span class="gold-grad">بالأنظمة الحكومية</span>
+    </h2>
+    <p class="slide-subtitle reveal">
+      المنصة جاهزة للربط مع المنصات السيادية الكبرى — لا حاجة لرفع يدوي، البيانات تتدفق مباشرة وآمنة.
+    </p>
+
+    <div class="integration-flow reveal">
+      <div class="integration-side">
+        <div class="integration-platform">
+          <div class="integration-logo">اع</div>
+          <div class="integration-info">
+            <div class="integration-name">منصة اعتماد</div>
+            <div class="integration-tag">المشتريات الحكومية</div>
+          </div>
+        </div>
+        <div class="integration-platform">
+          <div class="integration-logo">و</div>
+          <div class="integration-info">
+            <div class="integration-name">منصة واثق</div>
+            <div class="integration-tag">السجلات التجارية</div>
+          </div>
+        </div>
+        <div class="integration-platform">
+          <div class="integration-logo">إ</div>
+          <div class="integration-info">
+            <div class="integration-name">القائمة الإلزامية</div>
+            <div class="integration-tag">هيئة المحتوى المحلي</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-center">
+        <div class="flow-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </div>
+        <div class="flow-label">API<br>مشفّر</div>
+        <div class="flow-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </div>
+      </div>
+
+      <div class="flow-platform">
+        <div class="cover-emblem" style="width:64px; height:64px; margin: 0 auto 16px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:32px; height:32px; stroke-width:2.5;">
+            <path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4Z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="flow-platform-name">إسناد ذكي</div>
+        <div class="flow-platform-desc">طبقة التحليل والذكاء</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SLIDE 7: VALUE BY STAKEHOLDER ============== -->
+<section id="value" class="slide">
+  <span class="slide-number">07 / 10</span>
+  <div class="slide-inner">
+    <div class="ornament">
+      <span class="ornament-line l"></span>
+      <span class="ornament-diamond"></span>
+      <span class="ornament-line"></span>
+    </div>
+    <div class="slide-eyebrow reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>القيمة لكل طرف · Stakeholder Value</span>
+    </div>
+    <h2 class="slide-title reveal"><span class="gold-grad">قيمة قابلة للقياس</span> لكل طرف</h2>
+    <p class="slide-subtitle reveal">
+      منصة واحدة تخدم منظومة كاملة — من الجهة الحكومية إلى المقاول إلى الهيئة المنظمة.
+    </p>
+
+    <div class="value-grid">
+      <div class="value-block gold reveal">
+        <div class="value-block-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+        </div>
+        <div>
+          <div class="value-block-title">للجهة الحكومية</div>
+          <div class="value-block-desc">رفع نسب المحتوى المحلي، تدقيق RFP قبل الإصدار، تقارير امتثال جاهزة، وقياس الأثر الاقتصادي لكل عقد</div>
+        </div>
+      </div>
+
+      <div class="value-block emerald reveal">
+        <div class="value-block-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <div>
+          <div class="value-block-title">للمقاول والمورد</div>
+          <div class="value-block-desc">محاكاة سيناريوهات قبل التقديم، تأمين هامش التفضيل السعري، وضمان عدم رفض العرض لأسباب امتثالية</div>
+        </div>
+      </div>
+
+      <div class="value-block blue reveal">
+        <div class="value-block-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <div>
+          <div class="value-block-title">لهيئة المحتوى المحلي</div>
+          <div class="value-block-desc">رادار وطني للفجوات الصناعية، تقارير قطاعية تلقائية، واقتراحات استثمارية مبنية على بيانات حقيقية</div>
+        </div>
+      </div>
+
+      <div class="value-block purple reveal">
+        <div class="value-block-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 22 18 22 13"/></svg>
+        </div>
+        <div>
+          <div class="value-block-title">لصانع السياسة الاقتصادية</div>
+          <div class="value-block-desc">رؤية بانورامية لأثر الإنفاق الحكومي على التوظيف، الناتج المحلي، والإيرادات الضريبية</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SLIDE 8: VISION 2030 ============== -->
+<section id="vision" class="slide">
+  <span class="slide-number">08 / 10</span>
+  <div class="slide-inner">
+    <div class="ornament">
+      <span class="ornament-line l"></span>
+      <span class="ornament-diamond"></span>
+      <span class="ornament-line"></span>
+    </div>
+    <div class="slide-eyebrow reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>المواءمة الاستراتيجية · Vision 2030</span>
+    </div>
+    <h2 class="slide-title reveal">في صميم <span class="gold-grad">رؤية المملكة 2030</span></h2>
+    <p class="slide-subtitle reveal">
+      المنصة لا تخدم رؤية 2030 من بعيد — بل تُقاس مخرجاتها بنفس مؤشرات الرؤية ذاتها.
+    </p>
+
+    <div class="vision-card reveal">
+      <p style="font-size: 16px; color: var(--ink-200); line-height: 1.8; position: relative; z-index: 1;">
+        المستهدفات الوطنية التي تخدمها <strong style="color: var(--gold-200);">إسناد ذكي</strong> مباشرة:
+      </p>
+
+      <div class="vision-grid">
+        <div class="vision-item">
+          <div class="vision-item-num">75%</div>
+          <div class="vision-item-label">المحتوى المحلي في القطاع الحكومي</div>
+          <div class="vision-item-source">مستهدف 2030</div>
+        </div>
+        <div class="vision-item">
+          <div class="vision-item-num">+2 ت</div>
+          <div class="vision-item-label">إضافة للناتج المحلي بفضل التوطين الصناعي</div>
+          <div class="vision-item-source">برنامج تطوير الصناعة الوطنية</div>
+        </div>
+        <div class="vision-item">
+          <div class="vision-item-num">~1.6م</div>
+          <div class="vision-item-label">وظيفة جديدة ضمن البرامج الصناعية</div>
+          <div class="vision-item-source">رؤية 2030</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SLIDE 9: DEMO ============== -->
+<section id="demo" class="slide">
+  <span class="slide-number">09 / 10</span>
+  <div class="slide-inner">
+    <div class="ornament">
+      <span class="ornament-line l"></span>
+      <span class="ornament-diamond"></span>
+      <span class="ornament-line"></span>
+    </div>
+    <div class="slide-eyebrow reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      <span>المنصة · Live Demo</span>
+    </div>
+    <h2 class="slide-title reveal">منصة <span class="gold-grad">حية</span> · لا مفهوم نظري</h2>
+    <p class="slide-subtitle reveal">
+      MVP كامل وجاهز للاستخدام الآن. كل المميزات الموضحة في هذا العرض شغّالة وقابلة للتجربة لحظياً.
+    </p>
+
+    <div class="demo-window reveal">
+      <div class="demo-titlebar">
+        <div class="demo-dots">
+          <span class="demo-dot r"></span>
+          <span class="demo-dot y"></span>
+          <span class="demo-dot g"></span>
+        </div>
+        <div class="demo-url">esnad-thaki.gov.sa/dashboard</div>
+        <div style="width: 50px;"></div>
+      </div>
+      <div class="demo-content">
+        <div class="demo-kpis">
+          <div class="demo-kpi gold">
+            <div class="demo-kpi-label">إجمالي القيمة</div>
+            <div class="demo-kpi-val">22.2م</div>
+          </div>
+          <div class="demo-kpi green">
+            <div class="demo-kpi-label">المحتوى المحلي</div>
+            <div class="demo-kpi-val">8.96م</div>
+          </div>
+          <div class="demo-kpi amber">
+            <div class="demo-kpi-label">المستورد</div>
+            <div class="demo-kpi-val">13.2م</div>
+          </div>
+          <div class="demo-kpi percent">
+            <div class="demo-kpi-label">النسبة</div>
+            <div class="demo-kpi-val">40.4%</div>
+          </div>
+        </div>
+
+        <div class="demo-chart">
+          <div class="demo-chart-pane">
+            <div class="demo-chart-title">توزيع المنشأ</div>
+            <div class="donut-wrap">
+              <svg class="donut" viewBox="0 0 100 100">
+                <circle class="donut-bg" cx="50" cy="50" r="40"/>
+                <circle class="donut-fill" cx="50" cy="50" r="40"
+                  stroke="url(#emeraldGrad)"
+                  stroke-dasharray="101.5 251.3"
+                  stroke-dashoffset="0"
+                  transform="rotate(-90 50 50)"/>
+                <circle class="donut-fill" cx="50" cy="50" r="40"
+                  stroke="url(#goldGrad)"
+                  stroke-dasharray="149.8 251.3"
+                  stroke-dashoffset="-101.5"
+                  transform="rotate(-90 50 50)"/>
+                <defs>
+                  <linearGradient id="emeraldGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#34d399"/>
+                    <stop offset="100%" stop-color="#047857"/>
+                  </linearGradient>
+                  <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f0db6e"/>
+                    <stop offset="100%" stop-color="#8b6f1f"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="donut-legend">
+                <div class="donut-legend-item">
+                  <span class="donut-legend-dot" style="background: var(--emerald-400);"></span>
+                  <span>محلي · 40.4%</span>
+                </div>
+                <div class="donut-legend-item">
+                  <span class="donut-legend-dot" style="background: var(--gold-400);"></span>
+                  <span>مستورد · 59.6%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-chart-pane">
+            <div class="demo-chart-title">أعلى فرص التوطين</div>
+            <div class="opps-mock">
+              <div class="opp-mock">
+                <span class="opp-mock-rank">1</span>
+                <span class="opp-mock-name">أجهزة طبية تشخيصية</span>
+                <span class="opp-mock-val">4.5م</span>
+              </div>
+              <div class="opp-mock">
+                <span class="opp-mock-rank">2</span>
+                <span class="opp-mock-name">خوادم مركزية</span>
+                <span class="opp-mock-val">2.4م</span>
+              </div>
+              <div class="opp-mock">
+                <span class="opp-mock-rank">3</span>
+                <span class="opp-mock-name">مولدات احتياطية</span>
+                <span class="opp-mock-val">1.98م</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SLIDE 10: CLOSING (with subtle hint) ============== -->
+<section id="closing" class="slide closing">
+  <span class="slide-number">10 / 10</span>
+  <div class="slide-inner">
+    <div class="closing-emblem">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4Z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </svg>
+    </div>
+
+    <div class="ornament" style="justify-content: center;">
+      <span class="ornament-line l"></span>
+      <span class="ornament-diamond"></span>
+      <span class="ornament-line"></span>
+    </div>
+
+    <h2 class="closing-title">
+      <span class="gold-grad">إسناد ذكي</span><br>
+      أكثر من منصة — بنية تحتية تنظيمية
+    </h2>
+
+    <div class="closing-quote closing-arabic-quote">
+      عندما يصبح المحتوى المحلي قراراً ذكياً، يصبح الاقتصاد الوطني أقوى
+    </div>
+
+    <div class="closing-cta-grid">
+      <div class="closing-cta">
+        <div class="closing-cta-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+        <div class="closing-cta-title">جرّب المنصة</div>
+        <div class="closing-cta-desc">عرض حي تفاعلي · MVP جاهز</div>
+      </div>
+      <div class="closing-cta">
+        <div class="closing-cta-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="closing-cta-title">جلسة عرض</div>
+        <div class="closing-cta-desc">عرض موسّع للجهات المعنية</div>
+      </div>
+      <div class="closing-cta">
+        <div class="closing-cta-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="closing-cta-title">شراكة مؤسسية</div>
+        <div class="closing-cta-desc">نقاش حول النموذج التشغيلي</div>
+      </div>
+    </div>
+
+    <!-- ============ THE SUBTLE HINT ============ -->
+    <div class="exit-note reveal">
+      <div class="exit-note-eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+        <span>ملاحظة للقيادة الاستراتيجية</span>
+      </div>
+      <p class="exit-note-text">
+        تم تطوير <strong>إسناد ذكي</strong> داخلياً كمنصة سيادية متكاملة، وحقوق الملكية الفكرية الكاملة لها مسجلة لدى الهيئة السعودية للملكية الفكرية. النموذج التشغيلي مرن — يستوعب <strong>التراخيص المؤسسية</strong>، أو <strong>الشراكات الاستراتيجية طويلة الأمد</strong>، أو <strong>نقل الملكية الكاملة</strong> للجهات السيادية والكيانات الكبرى التي ترى في المنصة امتداداً طبيعياً لمحفظتها التقنية.
+        <br><br>
+        <span style="color: var(--ink-400); font-size: 13px;">
+          نرحّب بالحوارات الجادة مع القيادات التي تتبنى مثل هذه التحولات الرقمية على المستوى الوطني.
+        </span>
+      </p>
+    </div>
+
+    <div class="contact-bar">
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>+966 56 583 3185</span>
+      </div>
+      <span class="contact-divider"></span>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>arkane.ai</span>
+      </div>
+      <span class="contact-divider"></span>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>المملكة العربية السعودية</span>
+      </div>
+    </div>
+
+    <div class="footer-line">
+      © 2026 ARKANE AI · جميع الحقوق محفوظة · إسناد ذكي علامة مسجلة
+    </div>
+  </div>
+</section>
+
+<script>
+// Reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Active nav dot
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.nav-dot');
+
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      dots.forEach(dot => {
+        dot.classList.toggle('active', dot.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { threshold: 0.5 });
+
+slides.forEach(slide => navObserver.observe(slide));
+
+// Smooth scroll for nav dots
+dots.forEach(dot => {
+  dot.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(dot.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+
+</body>
+</html>
